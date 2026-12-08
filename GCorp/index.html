@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GCorp Accounting & Advisory membantu pemilik perniagaan mengurus rekod akaun dan kewangan dengan lebih sistematik, tepat dan teratur." />
+  <title>GCorp Accounting & Advisory | Kewangan Lebih Tersusun</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    /* Official GCorp logo */
+    .brand-logo-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 176px;
+      height: 66px;
+      padding: 0;
+      overflow: visible;
+      border-radius: 0;
+      background: transparent;
+      flex-shrink: 0;
+    }
+    .brand-logo-img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .footer-logo-img {
+      width: 150px;
+    }
+    @media (max-width: 600px) {
+      .brand-logo-link { width: 142px; height: 54px; }
+      .footer-logo-img { width: 130px; }
+    }
+  
+    /* Business challenges section */
+    .business-problems {
+      position: relative;
+      overflow: hidden;
+      background: var(--surface, #f5f6f8);
+    }
+    .problems-heading {
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      align-items: end;
+      gap: 48px;
+      margin-bottom: 38px;
+    }
+    .problems-heading h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      line-height: 1.12;
+      letter-spacing: -.045em;
+    }
+    .problems-heading h2 span { color: var(--accent, #b58b55); }
+    .problems-intro {
+      max-width: 440px;
+      margin: 0 0 5px;
+      color: var(--muted, #737985);
+      line-height: 1.8;
+    }
+    .problems-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .problem-card {
+      min-width: 0;
+      padding: 25px 22px 27px;
+      border: 1px solid var(--border, rgba(30, 38, 50, .10));
+      border-radius: 18px;
+      background: var(--card, #fff);
+      box-shadow: 0 12px 35px rgba(20, 30, 45, .045);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+    .problem-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 18px 42px rgba(20, 30, 45, .09);
+      border-color: var(--accent, #b58b55);
+    }
+    .problem-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 27px;
+    }
+    .problem-number {
+      color: var(--accent, #b58b55);
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: .12em;
+    }
+    .problem-icon {
+      display: grid;
+      width: 43px;
+      height: 43px;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--soft-accent, rgba(181, 139, 85, .12));
+      color: var(--accent, #b58b55);
+      font-size: 1.35rem;
+    }
+    .problem-card h3 {
+      min-height: 58px;
+      margin: 0 0 15px;
+      font-size: 1.08rem;
+      line-height: 1.4;
+    }
+    .problem-card ul {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .problem-card li {
+      position: relative;
+      padding-left: 16px;
+      color: var(--muted, #737985);
+      font-size: .91rem;
+      line-height: 1.65;
+    }
+    .problem-card li::before {
+      position: absolute;
+      top: .7em;
+      left: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--accent, #b58b55);
+      content: "";
+    }
+    @media (max-width: 1050px) {
+      .problems-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 700px) {
+      .problems-heading { grid-template-columns: 1fr; gap: 15px; margin-bottom: 26px; }
+      .problems-grid { gap: 12px; }
+      .problem-card { padding: 20px 17px 22px; }
+      .problem-card h3 { min-height: 0; font-size: 1rem; }
+    }
+    @media (max-width: 460px) {
+      .problems-grid { grid-template-columns: 1fr; }
+      .problem-card { padding: 21px; }
+    }
+
+  
+
+    /* Tips Kewangan - infographic-style section */
+    .finance-basics { background: var(--surface, #f4f7fb); }
+    .tips-promo {
+      display:grid; grid-template-columns:1fr 1fr; min-height:370px;
+      overflow:hidden; border-radius:24px; background:#f8fbff;
+      border:1px solid rgba(18,74,132,.13);
+      box-shadow:0 18px 48px rgba(17,55,99,.09);
+    }
+    .tips-promo-copy { align-self:center; padding:clamp(25px,4.5vw,54px); color:#12365f; }
+    .tips-brush-title {
+      display:inline-block; margin:18px 0 7px; padding:7px 15px;
+      background:#123e70; color:white; font-size:clamp(1.5rem,3.2vw,2.7rem);
+      font-weight:950; letter-spacing:-.04em; transform:rotate(-1deg);
+    }
+    .tips-promo-copy h2 {
+      margin:0; color:#123e70; font-size:clamp(2rem,4.7vw,4rem);
+      line-height:.99; font-weight:950; letter-spacing:-.055em;
+    }
+    .tips-promo-copy h2 span { color:#078bd7; }
+    .tips-answer {
+      display:inline-block; margin-top:14px; padding:8px 16px;
+      background:#d52f38; color:#fff; font-size:clamp(1.55rem,3.2vw,2.6rem);
+      line-height:1; font-weight:950; transform:rotate(-1deg);
+    }
+    .tips-lead { max-width:430px; margin:18px 0 0; color:#294563; line-height:1.65; }
+    .tips-owner-photo { position:relative; min-height:370px; background:#e8f1f8; }
+    .tips-owner-photo img { display:block; width:100%; height:100%; min-height:370px; object-fit:cover; object-position:center 35%; }
+    .tips-owner-caption {
+      position:absolute; right:16px; bottom:16px; padding:10px 14px;
+      border-radius:30px; background:rgba(9,39,74,.84); color:#fff;
+      font-size:.68rem; font-weight:800; letter-spacing:.07em;
+    }
+    .tips-five-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:13px; margin-top:20px; }
+    .tips-five-card {
+      position:relative; display:flex; flex-direction:column; min-width:0;
+      padding:20px 15px 15px; border:1px solid rgba(20,90,150,.14);
+      border-radius:16px; background:var(--card,#fff);
+      box-shadow:0 10px 28px rgba(16,62,112,.07);
+    }
+    .tips-five-number {
+      position:absolute; top:0; left:0; display:grid; place-items:center;
+      width:40px; height:40px; border-radius:13px 0 12px 0;
+      background:#0789d5; color:white; font-weight:900;
+    }
+    .tips-five-icon {
+      display:grid; place-items:center; width:52px; height:52px;
+      margin:0 auto 13px; border-radius:50%; background:#e3f3ff;
+      color:#124d83; font-size:1.7rem; font-weight:800;
+    }
+    .tips-five-card h3 { margin:0 0 8px; color:var(--heading,#123e70); font-size:.94rem; line-height:1.25; text-transform:uppercase; }
+    .tips-five-card>p { margin:0 0 13px; color:var(--muted,#64748b); font-size:.8rem; line-height:1.5; }
+    .tips-tip { display:grid; gap:4px; margin-top:auto; padding:10px; border-radius:10px; background:#e4f4ff; color:#173e63; font-size:.73rem; line-height:1.4; }
+    .tips-tip b { color:#087fc4; font-size:.76rem; }
+    .tips-bottom-note {
+      display:grid; grid-template-columns:1fr 1fr; align-items:center; gap:24px;
+      margin-top:20px; padding:22px clamp(18px,4vw,38px);
+      border-radius:16px; background:#103c70; color:#fff;
+    }
+    .tips-quote { padding-right:20px; border-right:2px solid rgba(255,255,255,.55); text-align:center; font-size:clamp(.95rem,1.8vw,1.35rem); line-height:1.35; font-weight:900; }
+    .tips-quote span { color:#54c9f3; }
+    .tips-bottom-note p { margin:0; color:#fff; line-height:1.7; }
+    .tips-bottom-note p b { color:#7bd8fa; }
+    @media(max-width:1100px) { .tips-five-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media(max-width:760px) {
+      .tips-promo { grid-template-columns:1fr; }
+      .tips-promo-copy { padding:28px 24px; }
+      .tips-owner-photo,.tips-owner-photo img { min-height:290px; max-height:360px; }
+      .tips-five-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .tips-bottom-note { grid-template-columns:1fr; gap:14px; }
+      .tips-quote { padding:0 0 14px; border-right:0; border-bottom:1px solid rgba(255,255,255,.45); }
+    }
+    @media(max-width:460px) { .tips-five-grid { grid-template-columns:1fr; } }
+    body.dark-mode .tips-promo { background:#15283e; border-color:rgba(133,183,224,.2); }
+    body.dark-mode .tips-promo-copy, body.dark-mode .tips-lead { color:#e7f1fc; }
+    body.dark-mode .tips-promo-copy h2 { color:#e8f3ff; }
+    body.dark-mode .tips-five-card { background:var(--card,#17283a); border-color:rgba(133,183,224,.18); }
+    body.dark-mode .tips-five-card h3 { color:#e5f2ff; }
+    body.dark-mode .tips-five-card>p { color:#b7c8da; }
+    body.dark-mode .tips-tip { background:#203d57; color:#e4f3ff; }
+
+  
+    /* Business problem cards follow the active color mode */
+    body.dark-mode .business-problems {
+      background: var(--surface, #0b1726);
+    }
+    body.dark-mode .problems-heading h2 {
+      color: #f3f6fb;
+    }
+    body.dark-mode .problems-heading h2 span {
+      color: #c49a62;
+    }
+    body.dark-mode .problems-intro {
+      color: #c4d0df;
+    }
+    body.dark-mode .problem-card {
+      background: #17283c;
+      border-color: rgba(190, 208, 229, .16);
+      box-shadow: 0 12px 35px rgba(0, 0, 0, .18);
+    }
+    body.dark-mode .problem-card h3 {
+      color: #f2f5fa;
+    }
+    body.dark-mode .problem-card li {
+      color: #c5d1df;
+    }
+    body.dark-mode .problem-number {
+      color: #d2a46b;
+    }
+    body.dark-mode .problem-icon {
+      background: rgba(196, 154, 98, .15);
+      color: #d2a46b;
+    }
+    body.dark-mode .problem-card li::before {
+      background: #d2a46b;
+    }
+
+  </style>
+
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav container" aria-label="Navigasi utama">
+      <a class="brand brand-logo-link" href="#utama" aria-label="GCorp halaman utama">
+        <img class="brand-logo-img" src="logoGcorp.png" alt="GCorp Accounting &amp; Advisory" />
+      </a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <div class="nav-links" id="navLinks">
+        <a href="#tentang">Tentang Kami</a>
+        <a href="#tips-kewangan">Tips Kewangan</a>
+        <a href="#servis">Perkhidmatan</a>
+        <a href="#kelebihan">Kenapa GCorp</a>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Tukar kepada dark mode" aria-pressed="false">
+          <span class="theme-icon-wrap" aria-hidden="true">
+            <svg class="theme-sun" viewBox="0 0 24 24" focusable="false">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+            </svg>
+            <svg class="theme-moon" viewBox="0 0 24 24" focusable="false">
+              <path d="M20.2 15.1A8.6 8.6 0 0 1 8.9 3.8 8.8 8.8 0 1 0 20.2 15.1Z"></path>
+            </svg>
+          </span>
+          <span class="theme-tooltip" id="themeTooltip" role="tooltip">Tukar ke dark mode</span>
+        </button>
+        <a href="#hubungi" class="nav-cta">Hubungi Kami <span>↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="utama">
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> ACCOUNTING • FINANCIAL MANAGEMENT</div>
+          <h1>Urus kewangan<br><span>lebih tersusun.</span><br>Bisnes lebih yakin.</h1>
+          <p class="hero-text">Kami membantu pemilik perniagaan mengurus rekod perakaunan dan kewangan dengan lebih sistematik, tepat dan teratur — supaya anda boleh fokus mengembangkan perniagaan.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="https://wa.me/60147971421?text=Assalamualaikum%20GCorp%2C%20saya%20berminat%20untuk%20mendapatkan%20khidmat%20perakaunan." target="_blank" rel="noopener">Berbincang dengan kami <span>↗</span></a>
+            <a class="button button-quiet" href="#servis">Lihat perkhidmatan <span>↓</span></a>
+          </div>
+          <div class="hero-trust"><span class="trust-line"></span><span>ACCURATE</span><i>•</i><span>RELIABLE</span><i>•</i><span>GROWING TOGETHER</span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="visual-backdrop"></div>
+          <div class="visual-card main-visual">
+            <div class="visual-top"><span class="mini-brand">GCorp<span>.</span></span><span class="live-dot">FINANCIAL OVERVIEW</span></div>
+            <div class="visual-title">Your business,<br><b>in better balance.</b></div>
+            <div class="chart-area">
+              <div class="chart-bars"><i style="height:34%"></i><i style="height:50%"></i><i style="height:42%"></i><i style="height:69%"></i><i style="height:58%"></i><i style="height:86%"></i><i style="height:100%"></i></div>
+              <div class="chart-labels"><span>JAN</span><span>FEB</span><span>MAC</span><span>APR</span><span>MEI</span><span>JUN</span><span>JUL</span></div>
+            </div>
+            <div class="visual-bottom"><span><b>✓</b> Rekod lebih teratur</span><span class="visual-arrow">↗</span></div>
+          </div>
+          <div class="floating-note note-top"><span class="note-icon">▤</span><span><b>Rekod akaun</b><small>Lebih sistematik</small></span></div>
+          <div class="floating-note note-bottom"><span class="note-icon blue">↗</span><span><b>Aliran tunai</b><small>Pantau dengan yakin</small></span></div>
+          <div class="visual-ring"></div>
+        </div>
+      </div>
+      <div class="hero-bottom container"><span>ACCOUNTING THAT MOVES YOUR BUSINESS FORWARD</span><span class="bottom-line"></span><span>GCorp Accounting &amp; Advisory</span></div>
+    </section>
+
+    <section class="intro section-pad" id="tentang">
+      <div class="container intro-grid">
+        <div>
+          <p class="section-kicker">01 / TENTANG GCORP</p>
+          <h2>Angka yang jelas.<br><span>Keputusan yang lebih baik.</span></h2>
+        </div>
+        <div class="intro-content">
+          <p>GCorp Accounting &amp; Advisory menyediakan sokongan perakaunan dan pengurusan kewangan untuk membantu usahawan memahami kedudukan kewangan perniagaan mereka.</p>
+          <p>Daripada rekod transaksi hingga pemantauan aliran tunai, kami percaya pengurusan kewangan yang teratur ialah asas kepada perniagaan yang lebih kukuh.</p>
+          <div class="signature">ACCURATE <i>•</i> RELIABLE <i>•</i> GROWING TOGETHER</div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="finance-basics section-pad" id="tips-kewangan">
+      <div class="container">
+        <div class="tips-promo">
+          <div class="tips-promo-copy">
+            <p class="section-kicker">MINI FINANCE GUIDE / OWNER BISNES</p>
+            <div class="tips-brush-title">BISNES SAYA</div>
+            <h2>KECIL JE...<br><span>PERLU BUAT AKAUN KE?</span></h2>
+            <div class="tips-answer">YA, PERLU.</div>
+            <p class="tips-lead">Bukan sebab bisnes anda besar — tetapi sebab anda perlu tahu keadaan kewangan bisnes anda.</p>
+          </div>
+          <div class="tips-owner-photo">
+            <img src="gcorp-business-owner.png" alt="Pemilik bisnes sedang menyemak rekod kewangan" />
+            <span class="tips-owner-caption">PEMILIK BISNES • URUS AKAUN</span>
+          </div>
+        </div>
+
+        <div class="tips-five-grid">
+          <article class="tips-five-card"><span class="tips-five-number">01</span><span class="tips-five-icon">▥</span><h3>Tahu Bisnes Untung atau Rugi</h3><p>Sales banyak tak semestinya bermaksud bisnes anda untung.</p><div class="tips-tip"><b>✧ TIP:</b><span>Rekod jualan dan semua kos supaya anda tahu keuntungan sebenar.</span></div></article>
+          <article class="tips-five-card"><span class="tips-five-number">02</span><span class="tips-five-icon">◉</span><h3>Tahu Ke Mana Duit Pergi</h3><p>Tanpa rekod, mudah untuk duit bisnes “hilang” tanpa anda sedar.</p><div class="tips-tip"><b>✧ TIP:</b><span>Catat setiap duit masuk dan keluar, walaupun jumlahnya kecil.</span></div></article>
+          <article class="tips-five-card"><span class="tips-five-number">03</span><span class="tips-five-icon">▤</span><h3>Memudahkan Urusan Cukai</h3><p>Rekod kewangan yang teratur membantu menyediakan maklumat yang diperlukan untuk urusan cukai.</p><div class="tips-tip"><b>✧ TIP:</b><span>Simpan resit, invoice dan dokumen kewangan dengan baik.</span></div></article>
+          <article class="tips-five-card"><span class="tips-five-number">04</span><span class="tips-five-icon">↗</span><h3>Mudah Buat Keputusan Bisnes</h3><p>Nak tambah stok? Ambil pekerja? Buka cawangan? Data kewangan membantu anda membuat keputusan.</p><div class="tips-tip"><b>✧ TIP:</b><span>Jangan buat keputusan berdasarkan andaian.</span></div></article>
+          <article class="tips-five-card"><span class="tips-five-number">05</span><span class="tips-five-icon">➤</span><h3>Bina Asas untuk Bisnes Berkembang</h3><p>Bila bisnes semakin besar, rekod kewangan yang sudah tersusun akan memudahkan pengurusan.</p><div class="tips-tip"><b>✧ TIP:</b><span>Mula kecil, bina sistem dari awal.</span></div></article>
+        </div>
+
+        <div class="tips-bottom-note">
+          <div class="tips-quote">“ BISNES KECIL BUKAN BERMAKNA<br><span>KEWANGAN BOLEH DIABAIKAN.</span> ”</div>
+          <p>Mulakan dengan rekod yang mudah dan konsisten.<br>Yang penting, <b>mula dulu.</b></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section-pad" id="servis">
+      <div class="container">
+        <div class="section-heading">
+          <div><p class="section-kicker">02 / APA YANG KAMI BANTU</p><h2>Perkhidmatan untuk<br><span>perjalanan bisnes anda.</span></h2></div>
+          <p class="heading-aside">Pengurusan kewangan bukan sekadar menyimpan angka. Ia membantu anda melihat keadaan bisnes dengan lebih jelas.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card featured">
+            <div class="service-number">01</div><div class="service-icon">▤</div>
+            <h3>Rekod &amp; Penyediaan Akaun</h3>
+            <p>Menyusun rekod transaksi dan dokumen kewangan supaya maklumat perniagaan lebih kemas dan mudah dirujuk.</p>
+            <span class="card-link">REKOD LEBIH TERATUR <b>↗</b></span>
+          </article>
+          <article class="service-card">
+            <div class="service-number">02</div><div class="service-icon">◫</div>
+            <h3>Pengurusan Perbelanjaan</h3>
+            <p>Membantu mengenal pasti dan mengelaskan perbelanjaan perniagaan agar aliran keluar wang lebih mudah dipantau.</p>
+            <span class="card-link">KAWAL PERBELANJAAN <b>↗</b></span>
+          </article>
+          <article class="service-card">
+            <div class="service-number">03</div><div class="service-icon">⌁</div>
+            <h3>Pemantauan Aliran Tunai</h3>
+            <p>Memberi gambaran lebih jelas tentang wang masuk dan wang keluar untuk menyokong perancangan bisnes.</p>
+            <span class="card-link">FAHAMI CASH FLOW <b>↗</b></span>
+          </article>
+          <article class="service-card">
+            <div class="service-number">04</div><div class="service-icon">▥</div>
+            <h3>Laporan &amp; Analisis Kewangan</h3>
+            <p>Menyusun maklumat kewangan dalam bentuk yang lebih mudah difahami bagi membantu pemilik membuat keputusan.</p>
+            <span class="card-link">FAHAMI PRESTASI BISNES <b>↗</b></span>
+          </article>
+          <article class="service-card">
+            <div class="service-number">05</div><div class="service-icon">◎</div>
+            <h3>Bimbingan Pengurusan Kewangan</h3>
+            <p>Sokongan dan panduan untuk membina amalan pengurusan kewangan yang lebih terancang.</p>
+            <span class="card-link">RANCANG DENGAN YAKIN <b>↗</b></span>
+          </article>
+          <article class="service-card service-cta">
+            <span class="cta-spark">✳</span><h3>Tidak pasti servis yang sesuai?</h3>
+            <p>Ceritakan keperluan perniagaan anda. Kami boleh mulakan dengan perbincangan.</p>
+            <a href="https://wa.me/60147971421?text=Assalamualaikum%20GCorp%2C%20saya%20ingin%20bertanya%20tentang%20perkhidmatan%20yang%20sesuai." target="_blank" rel="noopener">Tanya GCorp <b>↗</b></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="why section-pad" id="kelebihan">
+      <div class="container why-grid">
+        <div class="why-copy">
+          <p class="section-kicker">03 / KENAPA GCORP</p>
+          <h2>Jangan biarkan<br><span>angka jadi tanda tanya.</span></h2>
+          <p class="why-desc">Pengurusan kewangan yang baik memberi ruang untuk anda membuat keputusan berdasarkan rekod yang lebih jelas, bukan sekadar andaian.</p>
+          <a class="text-link" href="#hubungi">Mulakan perbualan <span>↗</span></a>
+        </div>
+        <div class="benefit-list">
+          <div class="benefit"><span class="benefit-check">✓</span><div><h3>Lebih sistematik</h3><p>Rekod kewangan disusun dengan lebih teratur dan mudah dirujuk.</p></div><span class="benefit-index">01</span></div>
+          <div class="benefit"><span class="benefit-check">✓</span><div><h3>Lebih jelas</h3><p>Bantu anda memahami perbelanjaan dan kedudukan kewangan bisnes.</p></div><span class="benefit-index">02</span></div>
+          <div class="benefit"><span class="benefit-check">✓</span><div><h3>Lebih terancang</h3><p>Gunakan maklumat kewangan untuk merancang langkah seterusnya.</p></div><span class="benefit-index">03</span></div>
+          <div class="benefit"><span class="benefit-check">✓</span><div><h3>Fokus pada perkembangan</h3><p>Luangkan lebih masa untuk mengurus dan mengembangkan perniagaan.</p></div><span class="benefit-index">04</span></div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="business-problems section-pad" aria-labelledby="business-problems-title">
+      <div class="container">
+        <div class="problems-heading">
+          <div>
+            <p class="section-kicker">04 / CABARAN PEMILIK BISNES</p>
+            <h2 id="business-problems-title">Masalah yang dihadapi<br><span>pemilik bisnes.</span></h2>
+          </div>
+          <p class="problems-intro">Antara cabaran kewangan yang sering menyukarkan pemilik perniagaan mengurus dan memahami keadaan bisnes.</p>
+        </div>
+
+        <div class="problems-grid">
+          <article class="problem-card">
+            <div class="problem-card-top"><span class="problem-number">01</span><span class="problem-icon" aria-hidden="true">▤</span></div>
+            <h3>Rekod Kewangan Tidak Tersusun</h3>
+            <ul>
+              <li>Resit dan transaksi bercampur.</li>
+              <li>Sukar mencari rekod kewangan.</li>
+            </ul>
+          </article>
+
+          <article class="problem-card">
+            <div class="problem-card-top"><span class="problem-number">02</span><span class="problem-icon" aria-hidden="true">◷</span></div>
+            <h3>Tidak Tahu Keuntungan Sebenar</h3>
+            <ul>
+              <li>Jualan tinggi tetapi untung tidak jelas.</li>
+              <li>Sukar mengenal pasti kos dan keuntungan.</li>
+            </ul>
+          </article>
+
+          <article class="problem-card">
+            <div class="problem-card-top"><span class="problem-number">03</span><span class="problem-icon" aria-hidden="true">⇄</span></div>
+            <h3>Aliran Tunai Tidak Terkawal</h3>
+            <ul>
+              <li>Duit masuk dan keluar tidak dipantau.</li>
+              <li>Sukar mengurus pergerakan wang.</li>
+            </ul>
+          </article>
+
+          <article class="problem-card">
+            <div class="problem-card-top"><span class="problem-number">04</span><span class="problem-icon" aria-hidden="true">▥</span></div>
+            <h3>Sukar Memahami Prestasi Bisnes</h3>
+            <ul>
+              <li>Tidak jelas tentang kedudukan kewangan.</li>
+              <li>Sukar menilai perkembangan perniagaan.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-section">
+      <div class="container quote-inner">
+        <span class="quote-mark">“</span>
+        <p>Bisnes yang berkembang bermula dengan pengurusan kewangan yang lebih tersusun.</p>
+        <span class="quote-by">GCORP ACCOUNTING &amp; ADVISORY</span>
+      </div>
+    </section>
+
+    <section class="contact section-pad" id="hubungi">
+      <div class="container contact-panel">
+        <div class="contact-copy">
+          <p class="section-kicker">04 / HUBUNGI KAMI</p>
+          <h2>Jom susun kewangan<br><span>bisnes anda bersama.</span></h2>
+          <p>Mulakan langkah pertama dengan berbincang tentang keperluan perniagaan anda.</p>
+          <a class="button button-white" href="https://wa.me/60147971421?text=Assalamualaikum%20GCorp%2C%20saya%20ingin%20mendapatkan%20maklumat%20lanjut." target="_blank" rel="noopener">Hubungi melalui WhatsApp <span>↗</span></a>
+        </div>
+        <div class="contact-details">
+          <div class="contact-item"><span>TELEFON / WHATSAPP</span><a href="tel:+60147971421">014-797 1421</a></div>
+          <div class="contact-item"><span>INSTAGRAM</span><a href="https://www.instagram.com/gcorp.accounting/" target="_blank" rel="noopener">@gcorp.accounting ↗</a></div>
+          <div class="contact-item"><span>FACEBOOK</span><a href="https://web.facebook.com/profile.php?id=61559869161197" target="_blank" rel="noopener noreferrer">GCorp Accounting &amp; Advisory ↗</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand brand-logo-link" href="#utama" aria-label="GCorp halaman utama">
+        <img class="brand-logo-img footer-logo-img" src="logoGcorp.png" alt="GCorp Accounting &amp; Advisory" />
+      </a>
+      <p>ACCURATE <i>•</i> RELIABLE <i>•</i> GROWING TOGETHER</p>
+      <span>© <span id="year"></span> GCorp Accounting &amp; Advisory.</span>
+    </div>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
